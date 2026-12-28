@@ -1,1 +1,1 @@
-{"version": "2.4", "code": 14, "sha256": "2fda6c274ab680e5fc54401fbfdd35fbc15e8cce7a085a3f4974869863b1a463", "notes": "Vector can now check for updates and install signed releases from GitHub."}
+{"version": "2.4.1", "code": 15, "sha256": "dfb40efeb11baeac8e26b2878cb00a82a4a7ea0078abc2d7a366f733329fc32e", "notes": "The map arrow follows GPS travel direction while moving and uses the phone compass when stopped."}
