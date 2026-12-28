@@ -1,0 +1,26 @@
+name: Publish Vector
+on:
+  push:
+    branches: [main]
+    paths: [version.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish the signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version=$(jq -er .version version.json)
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+){1,3}$ ]]
+          apk="Vector-$version.apk"
+          test "$(sha256sum "$apk" | cut -d' ' -f1)" = "$(jq -er .sha256 version.json)"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 017b8ad8f260548c5887fc6b85a1455ddde68cc574ca5adb749a05caef01be2f'
+          gh release create "v$version" "$apk" version.json --title "Vector $version" --notes "$(jq -r .notes version.json)" --latest
