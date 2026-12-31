@@ -1,1 +1,1 @@
-{"version": "2.4.2", "code": 16, "sha256": "e7a695ab61476aa62f715411b77a59d0074f5a7106d54b53362624014f2a8321", "notes": "Trails save automatically when stopped. Open a combined trail to split it at gaps of 30 minutes or more. The original stays saved."}
+{"version": "2.5", "code": 17, "sha256": "ecf02aab022f51448efd8f656a3410723105c7cfb576d4a0cd1f3271135578a0", "notes": "Share a single pin from GroundLink to Vector. Save it as a waypoint or navigate to it."}
